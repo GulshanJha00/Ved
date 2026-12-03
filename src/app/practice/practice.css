@@ -1,89 +1,46 @@
-.practice-header{
-    animation: fadeTop 1s linear;
+.practice-page {
+  color: #171717;
+  background: #ffdd00;
 }
 
-.practice-p{
-    animation: fadeBtm 1s linear;
-
+.practice-header {
+  animation: practiceFadeUp 650ms ease both;
 }
 
-.practice-emoji{
-    animation: down 1s linear infinite alternate;
+.practice-p {
+  animation: practiceFadeUp 750ms ease both;
 }
 
-
-.practice-Hero-container{
-    animation: animate 1s linear;
-    animation-timeline:view();
-    animation-range: entry 0 cover 40%;
+.practice-emoji {
+  animation: practiceNudge 900ms ease-in-out infinite alternate;
 }
 
-.practice-Hero-head{
-    animation: rightIncoming linear;
-    animation-timeline: view();
-    animation-range: entry 0 cover 60%;
-}
-.practice-Hero-p{
-    animation: leftIncoming linear;
-    animation-timeline: view();
-    animation-range: entry 0 cover 60%;
+.practice-Hero-container {
+  animation: practiceFadeUp 700ms ease both;
 }
 
-
-@keyframes rightIncoming{
-    from{
-        opacity: 0;
-        transform: translateX(-100px);
-    }
-    to{
-        opacity: 1;
-        transform: translateX(0px);
-    }
-}
-@keyframes leftIncoming{
-    from{
-        opacity: 0;
-        transform: translateX(100px);
-    }
-    to{
-        opacity: 1;
-        transform: translateX(0px);
-    }
-}
-@keyframes animate{
-    from{
-        opacity: 0;
-        scale:0.5;
-    }
-    to{
-        opacity: 1;
-        scale: 1;
-    }
-}
-@keyframes fadeTop {
-    from{
-        opacity: 0;
-        margin-top: -40px;
-    }
-    to{
-        opacity: 1;
-    }
-}
-@keyframes fadeBtm {
-    0%{
-        opacity: 0;
-        margin-top: 40px;
-    }
-    100%{
-        opacity: 1;
-    }
+.practice-Hero-head,
+.practice-Hero-p {
+  animation: practiceFadeUp 650ms ease both;
 }
 
-@keyframes down {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(40px);
-    }
+@keyframes practiceFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes practiceNudge {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-header,
+  .practice-p,
+  .practice-emoji,
+  .practice-Hero-container,
+  .practice-Hero-head,
+  .practice-Hero-p {
+    animation: none;
+  }
 }
