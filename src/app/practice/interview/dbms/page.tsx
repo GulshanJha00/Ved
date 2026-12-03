@@ -124,116 +124,71 @@ export default function Page() {
   const progress = Math.round((done / total) * 100);
 
   return (
-    <div className="min-h-screen pt-20 bg-gradient-to-br from-[#0f0f1a] to-[#1a1a2e] text-white px-4 py-8">
-      
-      <div className="max-w-3xl mx-auto">
-
-        {/* HEADER */}
-        <h1 className="text-3xl font-bold mb-2">📚 DBMS Checklist</h1>
-        <p className="text-gray-400 mb-6">
-          Track your DBMS preparation
-        </p>
-
-        {/* PROGRESS */}
-        <div className="mb-6">
-          <div className="w-full h-3 bg-gray-800 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-300"
-              style={{ width: `${progress}%` }}
-            />
+    <main className="min-h-screen w-full overflow-hidden bg-[#080B16] px-4 pb-14 pt-8 text-white sm:px-7 sm:pt-12">
+      <div className="mx-auto max-w-5xl">
+        <a href="/practice/interview" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/[0.08] hover:text-white">
+          <span aria-hidden="true">←</span> Interview subjects
+        </a>
+        <header className="mb-8 mt-10 sm:mb-10 sm:mt-12">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Subject checklist</span>
+              <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">DBMS preparation</h1>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400 sm:text-base">Track the concepts you have revised and steadily work through every topic.</p>
+            </div>
+            <div className="w-full rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:w-52">
+              <div className="flex items-center justify-between text-sm">
+                <span className="font-semibold text-slate-300">Your progress</span>
+                <span className="font-bold tabular-nums text-violet-200">{progress}%</span>
+              </div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-800">
+                <div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-400 transition-all duration-300" style={{ width: `${progress}%` }} />
+              </div>
+              <p className="mt-2 text-xs text-slate-500">{done} of {total} concepts completed</p>
+            </div>
           </div>
-          <p className="text-sm text-gray-400 mt-2">
-            {done} / {total} completed ({progress}%)
-          </p>
-        </div>
-
-        {/* TOPICS */}
+        </header>
         <div className="space-y-4">
-          {DATA.map((topic, i) => {
+          {DATA.map((topic) => {
             const topicDone = topic.items.filter((item) => checked[item]).length;
             const topicTotal = topic.items.length;
-
+            const topicProgress = Math.round((topicDone / topicTotal) * 100);
             return (
-              <div
-                key={i}
-                className="bg-[#1a1a2e] border border-gray-800 rounded-xl p-4 relative"
-              >
-                {/* LEFT BORDER */}
-                <div className="absolute left-0 top-0 h-full w-1 bg-yellow-400 rounded-l-xl" />
-
-                {/* HEADER */}
-                <div className="flex justify-between items-center mb-3">
-                  <div>
-                    <h3 className="font-semibold text-lg">{topic.title}</h3>
-                    <p className="text-sm text-gray-400">
-                      {topicDone}/{topicTotal} done
-                    </p>
-
-                    {/* MINI PROGRESS */}
-                    <div className="w-full h-1 bg-gray-800 rounded mt-2">
-                      <div
-                        className="h-1 bg-yellow-400 rounded"
-                        style={{
-                          width: `${(topicDone / topicTotal) * 100}%`,
-                        }}
-                      />
+              <section key={topic.title} className="rounded-2xl border border-white/[0.09] bg-[#111827] p-4 shadow-[0_10px_35px_rgba(0,0,0,0.15)] sm:p-6">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h2 className="text-lg font-bold text-white sm:text-xl">{topic.title}</h2>
+                      <span className="rounded-full bg-violet-400/10 px-2.5 py-1 text-xs font-semibold text-violet-200">{topicDone}/{topicTotal} done</span>
+                    </div>
+                    <div className="mt-3 h-1.5 max-w-sm overflow-hidden rounded-full bg-slate-800">
+                      <div className="h-full rounded-full bg-violet-400 transition-all duration-300" style={{ width: `${topicProgress}%` }} />
                     </div>
                   </div>
-
-                  <button
-                    onClick={() => markAll(topic.items)}
-                    className="text-sm border border-yellow-400 px-3 py-1 rounded-lg hover:bg-yellow-400 hover:text-black transition"
-                  >
-                    Mark all
+                  <button onClick={() => markAll(topic.items)} className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-lg border border-violet-300/25 px-3 py-2 text-xs font-semibold text-violet-200 transition hover:bg-violet-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300">
+                    Mark all complete
                   </button>
                 </div>
-
-                {/* ITEMS */}
-                <div>
-                  {topic.items.map((item, j) => (
-                    <div
-                      key={j}
-                      className="flex items-center gap-3 py-2 border-b border-gray-800 last:border-none"
-                    >
-                      {/* CUSTOM CHECKBOX */}
-                      <div
-                        onClick={() => toggle(item)}
-                        className={`w-5 h-5 rounded border flex items-center justify-center cursor-pointer
-                          ${
-                            checked[item]
-                              ? "bg-purple-500 border-purple-500"
-                              : "border-gray-500"
-                          }`}
-                      >
-                        {checked[item] && "✓"}
-                      </div>
-
-                      {/* TEXT */}
-                      <span
-                        className={`text-sm ${
-                          checked[item]
-                            ? "line-through text-gray-500"
-                            : "text-gray-300"
-                        }`}
-                      >
-                        {item}
-                      </span>
-                    </div>
+                <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                  {topic.items.map((item) => (
+                    <li key={item} className="border-t border-white/[0.06]">
+                      <label className="flex min-h-12 cursor-pointer items-center gap-3 py-2 text-sm leading-5 text-slate-300 transition hover:text-white">
+                        <input type="checkbox" checked={!!checked[item]} onChange={() => toggle(item)} className="h-4 w-4 shrink-0 cursor-pointer accent-violet-400" />
+                        <span className={checked[item] ? "text-slate-500 line-through" : ""}>{item}</span>
+                      </label>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </section>
             );
           })}
         </div>
-
-        {/* RESET */}
-        <button
-          onClick={() => setChecked({})}
-          className="mt-6 w-full py-2 bg-red-500 hover:bg-red-600 rounded-lg transition"
-        >
-          Reset Progress
-        </button>
+        <div className="mt-7 flex flex-col-reverse gap-3 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-5 text-slate-500">Your checklist progress is saved on this device.</p>
+          <button onClick={() => setChecked({})} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-rose-400/25 px-4 py-2 text-sm font-semibold text-rose-300 transition hover:bg-rose-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300">Reset progress</button>
+        </div>
       </div>
-    </div>
+    </main>
   );
+
 }
