@@ -34,7 +34,7 @@ export default function PracticePage() {
         </header>
 
         <section aria-label="Interview preparation subjects" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
-          {topics.map((topic, index) => {
+          {topics.map((topic) => {
             const Icon = topic.icon;
             return (
               <article key={topic.tag} className={`group relative flex min-h-[250px] flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-br ${topic.accent} p-5 shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition duration-300 hover:-translate-y-1 hover:border-violet-300/30 hover:shadow-[0_18px_50px_rgba(0,0,0,0.28)] sm:p-6`}>
