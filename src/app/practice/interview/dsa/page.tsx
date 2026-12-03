@@ -254,7 +254,7 @@ const Page: React.FC = () => {
         </div>
 
         <div className="space-y-8 sm:space-y-10">
-          {filteredQuestions.map((section, idx) => (
+          {filteredQuestions.map((section) => (
             <section key={section.topic} className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111827]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-4 py-4 sm:px-5">
                 <h2 className="text-lg font-bold text-sky-200 sm:text-xl">{section.topic}</h2>
