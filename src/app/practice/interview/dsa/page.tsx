@@ -209,104 +209,111 @@ const Page: React.FC = () => {
   const progress = Math.round((totalSolved / totalQuestions) * 100);
 
   return (
-    <div className="bg-black text-white min-h-screen p-4 sm:p-6">
-      <h1 className="text-2xl mt-10 sm:text-3xl text-blue-400 font-bold mb-6 text-center">
-        Top 107 LeetCode Questions
-      </h1>
+    <main className="min-h-screen w-full overflow-hidden bg-[#080B16] px-4 pb-14 pt-8 text-white sm:px-7 sm:pt-12">
+      <div className="mx-auto max-w-6xl">
+        <a href="/practice/interview" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/[0.08] hover:text-white">
+          <span aria-hidden="true">←</span> Interview subjects
+        </a>
 
-      {/* Progress Bar */}
-      <div className="mb-6">
-        <div className="bg-gray-700 rounded-full h-4 w-full">
-          <div
-            className="bg-green-500 h-4 rounded-full transition-all"
-            style={{ width: `${progress}%` }}
-          />
+        <header className="mb-8 mt-10 sm:mb-10 sm:mt-12">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-sky-300">Problem practice</span>
+          <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">Top 107 LeetCode Questions</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">A structured DSA practice list. Search, sort, and track your progress as you solve.</p>
+        </header>
+
+        <section className="mb-8 rounded-2xl border border-white/10 bg-[#111827] p-4 sm:p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span className="font-semibold text-slate-200">Overall progress</span>
+            <span className="font-bold tabular-nums text-emerald-300">{totalSolved} / {totalQuestions} solved · {progress}%</span>
+          </div>
+          <div className="h-2.5 overflow-hidden rounded-full bg-slate-800">
+            <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300" style={{ width: `${progress}%` }} />
+          </div>
+        </section>
+
+        <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
+          <div className="relative">
+            <FaSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              type="text"
+              placeholder="Search questions..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="min-h-12 w-full rounded-xl border border-white/10 bg-[#111827] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400/60 focus:ring-2 focus:ring-sky-400/10"
+            />
+          </div>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as "default" | "difficulty" | "alphabetical")}
+            className="min-h-12 w-full rounded-xl border border-white/10 bg-[#111827] px-4 py-3 text-sm text-slate-200 outline-none focus:border-sky-400/60"
+          >
+            <option value="default">Default order</option>
+            <option value="difficulty">Sort by difficulty</option>
+            <option value="alphabetical">Sort alphabetically</option>
+          </select>
         </div>
-        <p className="text-sm mt-1 text-center">{progress}% Completed</p>
-      </div>
 
-      {/* Search and Sorting */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 gap-3">
-        <div className="relative flex-1">
-          <input
-            type="text"
-            placeholder="Search questions..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full p-3 pl-10 rounded-lg bg-gray-900 border border-gray-700 focus:outline-none focus:border-blue-400 placeholder-gray-500 text-white"
-          />
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none">
-            <FaSearch/>
-          </span>
-        </div>
+        <div className="space-y-8 sm:space-y-10">
+          {filteredQuestions.map((section) => (
+            <section key={section.topic} className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111827]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-4 py-4 sm:px-5">
+                <h2 className="text-lg font-bold text-sky-200 sm:text-xl">{section.topic}</h2>
+                <span className="rounded-full bg-white/[0.06] px-3 py-1 text-xs font-medium text-slate-400">{section.list.length} questions</span>
+              </div>
 
-        <select
-          value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as "default" | "difficulty" | "alphabetical")}
-          className="p-2 rounded-md bg-gray-900 border border-gray-700 focus:outline-none focus:border-blue-400"
-        >
-          <option value="default">Default Order</option>
-          <option value="difficulty">Sort by Difficulty</option>
-          <option value="alphabetical">Sort Alphabetically</option>
-        </select>
-      </div>
-
-      {filteredQuestions.map((section, idx) => (
-        <div key={idx} className="mb-8 sm:mb-10">
-          <h2 className="text-xl sm:text-2xl text-blue-300 mb-3 sm:mb-4">
-            {section.topic}
-          </h2>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[500px] border border-gray-700">
-              <thead>
-                <tr className="bg-gray-900">
-                  <th className="p-2 text-left text-sm sm:text-base">#</th>
-                  <th className="p-2 text-left text-sm sm:text-base">Question</th>
-                  <th className="p-2 text-left text-sm sm:text-base">Difficulty</th>
-                  <th className="p-2 text-left text-sm sm:text-base">Solved</th>
-                </tr>
-              </thead>
-              <tbody>
-                {section.list.map((q, i) => {
+              <div className="divide-y divide-white/[0.06] sm:hidden">
+                {section.list.length === 0 ? (
+                  <p className="px-4 py-6 text-sm text-slate-500">No matching questions in this topic.</p>
+                ) : section.list.map((q, i) => {
                   const key = `${section.topic}-${i}`;
                   return (
-                    <tr
-                      key={i}
-                      className={`border-t border-gray-800 hover:bg-gray-800 ${
-                        solved[key] ? "bg-green-900/30" : ""
-                      }`}
-                    >
-                      <td className="p-2 text-sm sm:text-base">{i + 1}</td>
-                      <td className="p-2 text-sm sm:text-base">
-                        <a
-                          href={q.link}
-                          target="_blank"
-                          className="cursor-pointer text-red-400 hover:underline"
-                        >
-                          {q.name}
-                        </a>
-                      </td>
-                      <td className="p-2 text-gray-400 text-sm sm:text-base">
-                        {q.diff}
-                      </td>
-                      <td className="p-2 text-sm sm:text-base">
-                        <input
-                          type="checkbox"
-                          checked={!!solved[key]}
-                          onChange={() => toggleSolved(section.topic, i)}
-                        />
-                      </td>
-                    </tr>
+                    <div key={q.name} className={`flex items-start gap-3 px-4 py-4 ${solved[key] ? "bg-emerald-500/[0.05]" : ""}`}>
+                      <input type="checkbox" aria-label={`Mark ${q.name} as solved`} checked={!!solved[key]} onChange={() => toggleSolved(section.topic, i)} className="mt-1 h-4 w-4 shrink-0 accent-emerald-400" />
+                      <div className="min-w-0 flex-1">
+                        <a href={q.link} target="_blank" rel="noreferrer" className="break-words text-sm font-medium leading-5 text-slate-100 hover:text-sky-300 hover:underline">{q.name}</a>
+                        <div className="mt-2">
+                          <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${q.diff === "Easy" ? "bg-emerald-400/10 text-emerald-300" : q.diff === "Medium" ? "bg-amber-400/10 text-amber-300" : "bg-rose-400/10 text-rose-300"}`}>{q.diff}</span>
+                        </div>
+                      </div>
+                    </div>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
+              </div>
+
+              <div className="hidden overflow-x-auto sm:block">
+                <table className="w-full min-w-[620px] text-left">
+                  <thead className="bg-white/[0.025] text-xs uppercase tracking-wider text-slate-500">
+                    <tr>
+                      <th className="w-16 px-5 py-3 font-semibold">#</th>
+                      <th className="px-5 py-3 font-semibold">Question</th>
+                      <th className="w-36 px-5 py-3 font-semibold">Difficulty</th>
+                      <th className="w-24 px-5 py-3 text-center font-semibold">Solved</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.list.length === 0 ? (
+                      <tr><td colSpan={4} className="px-5 py-7 text-center text-sm text-slate-500">No matching questions in this topic.</td></tr>
+                    ) : section.list.map((q, i) => {
+                      const key = `${section.topic}-${i}`;
+                      return (
+                        <tr key={q.name} className={`border-t border-white/[0.06] transition hover:bg-white/[0.025] ${solved[key] ? "bg-emerald-500/[0.04]" : ""}`}>
+                          <td className="px-5 py-3 text-sm tabular-nums text-slate-500">{i + 1}</td>
+                          <td className="px-5 py-3 text-sm"><a href={q.link} target="_blank" rel="noreferrer" className="text-slate-200 transition hover:text-sky-300 hover:underline">{q.name}</a></td>
+                          <td className="px-5 py-3"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${q.diff === "Easy" ? "bg-emerald-400/10 text-emerald-300" : q.diff === "Medium" ? "bg-amber-400/10 text-amber-300" : "bg-rose-400/10 text-rose-300"}`}>{q.diff}</span></td>
+                          <td className="px-5 py-3 text-center"><input type="checkbox" aria-label={`Mark ${q.name} as solved`} checked={!!solved[key]} onChange={() => toggleSolved(section.topic, i)} className="h-4 w-4 accent-emerald-400" /></td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ))}
         </div>
-      ))}
-    </div>
+      </div>
+    </main>
   );
+
 };
 
 export default Page;
