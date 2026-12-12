@@ -5,7 +5,7 @@ import Editor from "@monaco-editor/react";
 import axios from "axios";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { FaArrowLeft, FaArrowRight, FaCheckCircle, FaChevronDown, FaChevronUp, FaLightbulb, FaPlay, FaRotateLeft } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight, FaCheckCircle, FaChevronDown, FaChevronUp, FaLightbulb, FaPlay, FaRedo } from "react-icons/fa";
 import questions from "@/app/data/practice-box/questions.json";
 
 type TestResult = {
