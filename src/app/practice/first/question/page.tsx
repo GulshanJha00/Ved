@@ -1,22 +1,18 @@
 "use client";
 import React from "react";
-import FlexBoxAds from "@/components/flexbox/FlexBoxAds";
+import Link from "next/link";
 import QuestionBox from "@/components/questionBox/QuestionBox";
 
-const Page = () => {
-  return (
-    <div className="flex min-h-screen bg-gradient-to-r from-purple-600 to-blue-600 flex-col justify-center items-center py-16 px-6 space-y-12">
-      <h1 className="text-4xl font-bold text-white"><span className="text-yellow-300">Python</span> Practice Questions</h1>
-      <p className="text-lg font-semibold text-gray-100 md:text-2xl">
-        These questions are curated with the help of your favorite teachers to help you learn and grow!
-      </p>
-      
-      {/* Table Container */}
-      <QuestionBox/>
-
-      <FlexBoxAds />
+const Page = () => (
+  <main className="min-h-screen bg-[#080d19] px-4 py-10 text-white md:px-8 md:py-14">
+    <div className="mx-auto max-w-6xl">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <Link href="/practice/first" className="text-sm font-semibold text-slate-400 transition hover:text-white">← Back to VedPad</Link>
+        <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Interactive coding practice</span>
+      </div>
+      <QuestionBox />
     </div>
-  );
-};
+  </main>
+);
 
 export default Page;
