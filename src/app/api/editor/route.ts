@@ -47,14 +47,14 @@ async function executeOne(code: string, languageId: number, stdin: string): Prom
 
   if (!created.data?.token) throw new Error("Judge0 did not return a submission token.");
 
-  for (let attempt = 0; attempt < 24; attempt += 1) {
+  for (let attempt = 0; attempt < 12; attempt += 1) {
     const response = await axios.get<Judge0Submission>(
       `${apiUrl}/submissions/${created.data.token}?base64_encoded=false&fields=stdout,stderr,compile_output,message,status,token`,
       { headers, timeout: 15_000 }
     );
     const result = response.data;
     if (result?.status?.id >= 3) return result;
-    await new Promise((resolve) => setTimeout(resolve, 750));
+    await new Promise((resolve) => setTimeout(resolve, 500));
   }
   throw new Error("Execution timed out while waiting for Judge0.");
 }
