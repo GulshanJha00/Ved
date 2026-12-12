@@ -21,6 +21,7 @@ const LANGUAGE_IDS: Record<string, number> = {
 const MAX_TEST_CASES = 20;
 const MAX_CODE_LENGTH = 50_000;
 const MAX_INPUT_LENGTH = 10_000;
+export const maxDuration = 60;
 
 const normalizeOutput = (value: string) =>
   value.replace(/\r\n/g, "\n").trim();
@@ -91,37 +92,58 @@ export async function POST(req: NextRequest) {
       };
     });
 
-    const results = [];
-    for (let index = 0; index < testCases.length; index += 1) {
-      const test = testCases[index];
-      const execution = await executeOne(code, languageId, test.input);
-      const actual = execution.stdout ?? "";
-      const expected = test.output;
-      const passed = typeof expected === "string"
-        ? execution.status.id === 3 && normalizeOutput(actual) === normalizeOutput(expected)
-        : execution.status.id === 3;
+    const results: Array<{
+      index: number;
+      input: string;
+      expected: string | null;
+      actual: string;
+      passed: boolean;
+      status: string;
+      error: string | null;
+    }> = [];
 
-      results.push({
-        index: index + 1,
-        input: test.input,
-        expected: expected ?? null,
-        actual,
-        passed,
-        status: execution.status.description,
-        error: execution.compile_output || execution.stderr || execution.message || null,
-      });
+    // Run a small batch concurrently: this keeps larger question suites practical
+    // without flooding the Judge0 provider with dozens of simultaneous requests.
+    const batchSize = 4;
+    for (let offset = 0; offset < testCases.length; offset += batchSize) {
+      const batch = testCases.slice(offset, offset + batchSize);
+      const executions = await Promise.all(
+        batch.map((test) => executeOne(code, languageId, test.input))
+      );
 
-      if (execution.status.id !== 3 && execution.status.id !== 4) {
-        // A compile/runtime error affects every remaining test; return clear results for those tests too.
-        for (let remaining = index + 1; remaining < testCases.length; remaining += 1) {
+      for (let localIndex = 0; localIndex < executions.length; localIndex += 1) {
+        const execution = executions[localIndex];
+        const test = batch[localIndex];
+        const actual = execution.stdout ?? "";
+        const expected = test.output;
+        const passed = execution.status.id === 3 &&
+          (typeof expected !== "string" || normalizeOutput(actual) === normalizeOutput(expected));
+
+        results.push({
+          index: offset + localIndex + 1,
+          input: test.input,
+          expected: expected ?? null,
+          actual,
+          passed,
+          status: execution.status.description,
+          error: execution.compile_output || execution.stderr || execution.message || null,
+        });
+      }
+
+      // A compilation or runtime failure is shared by every test for this source.
+      const hasExecutionError = executions.some((item) => item.status.id >= 6);
+      if (hasExecutionError) {
+        for (let remaining = offset + batch.length; remaining < testCases.length; remaining += 1) {
           results.push({
             index: remaining + 1,
             input: testCases[remaining].input,
             expected: testCases[remaining].output ?? null,
             actual: "",
             passed: false,
-            status: "Not run because an earlier test failed to execute",
-            error: execution.compile_output || execution.stderr || execution.message || execution.status.description,
+            status: "Not run because the program failed to compile or execute",
+            error: executions.find((item) => item.status.id >= 6)?.compile_output ||
+              executions.find((item) => item.status.id >= 6)?.stderr ||
+              "Fix the reported error and run the tests again.",
           });
         }
         break;
