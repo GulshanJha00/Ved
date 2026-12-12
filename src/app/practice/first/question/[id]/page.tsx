@@ -164,7 +164,7 @@ const QuestionPage = () => {
               <select value={language} onChange={(event) => setLanguage(event.target.value)} className="rounded-lg border border-white/10 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-violet-400"><option value="python">Python 3</option><option value="javascript">JavaScript</option><option value="cpp">C++</option></select>
               <button onClick={() => setFontSize((value) => Math.max(12, value - 1))} className="rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/10" aria-label="Decrease font size">A−</button>
               <button onClick={() => setFontSize((value) => Math.min(22, value + 1))} className="rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/10" aria-label="Increase font size">A+</button>
-              <button onClick={() => setCode(starterFor(language))} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/10"><FaRotateLeft /> Reset</button>
+              <button onClick={() => setCode(starterFor(language))} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm hover:bg-white/10"><FaRedo /> Reset</button>
               <button onClick={runCode} disabled={isRunning} className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-wait disabled:opacity-60"><FaPlay /> {isRunning ? "Running…" : "Run all tests"}</button>
             </div>
           </div>
